@@ -86,6 +86,8 @@ class Team:
 
 
     def reflect(self) -> None:
+        self.role = self.role.guild.get_role(self.role.id)
+
         row = [
             self.sheet_id,
             self.player_name,

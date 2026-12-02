@@ -61,11 +61,11 @@ class Cog(commands.Cog, name="Team Manager"):
         interaction: Slash Command Interaction
         """
         await interaction.response.defer(ephemeral=True)
-        if interaction.channel.name == "team-dashboard" and interaction.channel.id in dashboard_views:
-            old_view = dashboard_views.pop(interaction.channel.id)
+        if interaction.channel.name == "team-dashboard" and interaction.guild.id in dashboard_views:
+            old_view = dashboard_views.pop(interaction.guild.id)
             if old_view in self.bot.persistent_views:
                 self.bot.persistent_views.remove(old_view)
-            new_view = TeamDashboard(guild)
+            new_view = TeamDashboard(interaction.guild)
             self.bot.add_view(new_view)
             dashboard_views[gid] = new_view
 
