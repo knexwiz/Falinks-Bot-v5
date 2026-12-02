@@ -67,7 +67,7 @@ class Cog(commands.Cog, name="Team Manager"):
                 self.bot.persistent_views.remove(old_view)
             new_view = TeamDashboard(interaction.guild)
             self.bot.add_view(new_view)
-            dashboard_views[gid] = new_view
+            dashboard_views[interaction.guild.id] = new_view
 
             await end_dashboard_cycle(channel=interaction.channel)
             await interaction.send("Done!", ephemeral=True)
